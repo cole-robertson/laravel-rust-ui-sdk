@@ -1,6 +1,6 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend built with Flux for React components. It ships registration, login, logout, and password reset.
+This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend built with UI SDK (headless `@ui-sdk/react` components styled with Tailwind). It ships registration, login, logout, and password reset.
 
 ## Project Layout
 
@@ -14,7 +14,8 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 - `src/events/` & `src/listeners/` — Application events and listeners.
 - `database/migrations/` — SQL migrations.
 - `resources/js/pages/` — Inertia React page components (`auth/` holds the login, registration, and password reset pages).
-- `resources/js/layouts/` — `AppLayout` (Flux sidebar with inset main) and `AuthLayout`.
+- `resources/js/layouts/` — `AppLayout` (sidebar with inset main) and `AuthLayout`.
+- `resources/js/components/ui/` — Components with Flux-style names and props (`Button`, `Input`, `Card`, `Sidebar`, `Dropdown`, …) built on UI SDK and styled by its `web.css` theme; import them from `@/components/ui` and icons from `@/components/ui/icons`.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
@@ -42,3 +43,5 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `writing-laravel-rust-apps` — Locating version-matched framework docs, application structure, resource handlers, models, validation, queues, and Rust idioms.
 - `testing-laravel-rust-apps` — Writing feature tests, faking subsystems, and testing jobs, listeners, and scheduled tasks directly.
 - `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+
+Before using UI SDK, follow the official `ui-sdk` skill if it's installed (`npx skills@latest add vercel-labs/ui --skill ui-sdk`), and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it. For React performance patterns, Vercel's `vercel-react-best-practices` skill applies (`npx skills@latest add vercel-labs/agent-skills --skill vercel-react-best-practices`).

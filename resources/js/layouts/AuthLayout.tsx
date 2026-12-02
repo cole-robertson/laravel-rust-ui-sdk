@@ -1,4 +1,4 @@
-import { Brand, Card, Heading, Text } from '@fluxui-dev/react';
+import { Brand, Card, Heading, Text } from '@/components/ui';
 import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 

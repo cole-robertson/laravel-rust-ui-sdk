@@ -1,11 +1,11 @@
-import { Dropdown, Header, Main, Profile, Sidebar, Spacer } from '@fluxui-dev/react';
+import { Dropdown, Header, Main, Profile, Sidebar, Spacer } from '@/components/ui';
 import {
     ArrowRightStartOnRectangleIcon,
     Bars2Icon,
     BookOpenIcon,
     CodeBracketIcon,
     HomeIcon,
-} from '@fluxui-dev/react/icons';
+} from '@/components/ui/icons';
 import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
@@ -37,7 +37,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <Sidebar.Nav>
                     <Sidebar.Item
                         icon={CodeBracketIcon}
-                        href="https://github.com/laravel/laravel-rust-flux-react"
+                        href="https://github.com/cole-robertson/laravel-rust-ui-sdk"
                         target="_blank"
                     >
                         Repository

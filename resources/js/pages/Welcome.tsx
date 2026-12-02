@@ -1,4 +1,4 @@
-import { Button, Card, Heading, Link, Text } from '@fluxui-dev/react';
+import { Button, Card, Heading, Link, Text } from '@/components/ui';
 import { Head, usePage } from '@inertiajs/react';
 
 import laravel from '../../images/laravel.svg';
@@ -9,7 +9,7 @@ interface Props {
 
 const links = [
     { label: 'Laravel Rust documentation', href: 'https://laravel.com/rust/docs' },
-    { label: 'Flux for React documentation', href: 'https://fluxui.dev/react/docs/installation' },
+    { label: 'UI SDK documentation', href: 'https://ui-sdk.dev' },
     { label: 'Laravel Cloud', href: 'https://cloud.laravel.com' },
 ];
 
@@ -45,8 +45,7 @@ export default function Welcome({ laravelVersion }: Props) {
                         Authentication starter kit
                     </Heading>
                     <Text className="mt-2">
-                        A simple example of registration, login, and password reset, built with Laravel Rust and Flux
-                        for React.
+                        A simple example of registration, login, and password reset, built with Laravel Rust and UI SDK.
                     </Text>
 
                     <ul className="mt-6 flex flex-col gap-2">

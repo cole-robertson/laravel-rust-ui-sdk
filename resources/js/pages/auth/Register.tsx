@@ -1,4 +1,4 @@
-import { Button, Input, Link } from '@fluxui-dev/react';
+import { Button, Input, Link } from '@/components/ui';
 import { Form, Head } from '@inertiajs/react';
 
 import AuthLayout from '@/layouts/AuthLayout';

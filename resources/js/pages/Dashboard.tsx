@@ -1,5 +1,5 @@
-import { Button, Card, Heading, Separator, Text } from '@fluxui-dev/react';
-import { ArrowUpRightIcon } from '@fluxui-dev/react/icons';
+import { Button, Card, Heading, Separator, Text } from '@/components/ui';
+import { ArrowUpRightIcon } from '@/components/ui/icons';
 import { Head, usePage } from '@inertiajs/react';
 
 import AppLayout from '@/layouts/AppLayout';
@@ -11,9 +11,10 @@ const resources = [
         href: 'https://laravel.com/rust/docs',
     },
     {
-        title: 'Flux components',
-        description: 'Build your interface with buttons, forms, tables, modals, and more from Flux for React.',
-        href: 'https://fluxui.dev/react/docs/installation',
+        title: 'UI SDK components',
+        description:
+            'Build your interface with accessible menus, dialogs, selects, date pickers, and more from UI SDK.',
+        href: 'https://ui-sdk.dev',
     },
     {
         title: 'Laravel Cloud',

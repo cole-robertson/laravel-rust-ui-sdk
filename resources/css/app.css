@@ -1,5 +1,7 @@
+@layer ui-sdk;
+
 @import 'tailwindcss';
-@import '@fluxui-dev/react/flux.css';
+@import '@ui-sdk/core/web.css' layer(components);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -12,4 +14,88 @@
 @theme {
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-sans--font-feature-settings: 'ss06', 'ss07';
+
+    /* The layouts' accent (the brand logo) follows UI SDK's primary colour. */
+    --color-accent: var(--ui-primary);
+    --color-accent-foreground: var(--ui-primary-foreground);
+}
+
+/*
+ * UI SDK's default look (web.css), tuned in one place: its tokens are the theme.
+ * The kit's Tailwind classes read them too (bg-(--ui-muted), text-(--ui-muted-foreground), ...).
+ */
+:root {
+    --ui-radius: 0.5rem;
+    --ui-font-size: 0.875rem;
+    --ui-font-sans: var(--font-sans);
+}
+
+/* The root view sets .dark from the saved appearance or the OS; web.css follows color-scheme. */
+.dark {
+    color-scheme: dark;
+}
+:root:not(.dark) {
+    color-scheme: light;
+}
+
+body {
+    background: var(--ui-background);
+    color: var(--ui-foreground);
+    font-family: var(--ui-font-sans);
+    font-size: var(--ui-font-size);
+}
+
+/* Two button looks web.css doesn't ship: ghost (no border) and a small size. */
+@layer components {
+    [data-slot='button'][data-variant='ghost'] {
+        border-color: transparent;
+        background: transparent;
+        color: var(--ui-muted-foreground);
+
+        &:hover:not([data-disabled]) {
+            background: var(--ui-muted);
+            color: var(--ui-foreground);
+        }
+    }
+
+    [data-slot='button'][data-size='base'] {
+        height: calc(var(--ui-spacing) * 9);
+        padding-inline: calc(var(--ui-spacing) * 4);
+    }
+
+    [data-slot='button'][data-size='sm'] {
+        height: calc(var(--ui-spacing) * 7);
+        padding-inline: calc(var(--ui-spacing) * 2.5);
+    }
+
+    :is([data-slot='input'], [data-slot='password-input']) {
+        height: calc(var(--ui-spacing) * 9);
+    }
+}
+
+/* Page grid for Sidebar, Header, and Main (the official kit's layout markup): the element holding a Main lays its children out by name. */
+@layer components {
+    *:has(> [data-flux-main]) {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: min-content minmax(0, 1fr) min-content;
+        grid-template-areas:
+            'header  header  header'
+            'sidebar main    aside'
+            'sidebar footer  aside';
+    }
+
+    *:has(> [data-flux-sidebar] + [data-flux-header]) {
+        grid-template-areas:
+            'sidebar header  header'
+            'sidebar main    aside'
+            'sidebar footer  aside';
+    }
+
+    @media (width >= theme(--breakpoint-lg)) {
+        *:has(> [data-flux-main][data-flux-main-inset]) {
+            height: 100dvh;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+        }
+    }
 }

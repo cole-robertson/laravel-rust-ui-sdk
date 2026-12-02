@@ -7,14 +7,16 @@ description: Builds Inertia v3, React, TypeScript, and Tailwind frontend pages a
 
 Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-rust-apps/scripts/docs-path.sh`) for Laravel for Rust's server-side Inertia integration (rendering, deferred/live props, flash data, error pages, SSR, and testing). For client-side Inertia v3 APIs (`@inertiajs/react`, `<Form>`, `useForm`, persistent layouts, manual visits, scroll management), you can also consult the official Inertia docs at https://inertiajs.com/docs/v3—just note that server-side examples there are written in Laravel PHP, so always check the installed `<docs>/inertia.md` for the Rust API.
 
-Build the interface with [Flux for React](https://fluxui.dev/react/docs/installation) (`@fluxui-dev/react`). Read the component docs as Markdown before using one: https://fluxui.dev/react/llms.txt lists every component, layout, and guide (such as https://fluxui.dev/react/components/input.md). Some examples there are written for Laravel PHP, so translate server-side snippets, such as flashing `flux:toast`, with the installed `<docs>/inertia.md`.
+Build the interface with [UI SDK](https://ui-sdk.dev) (`@ui-sdk/react` + `@ui-sdk/core`): headless components that handle behaviour, focus, and ARIA, styled here with Tailwind. Before using one, read `node_modules/@ui-sdk/react/docs/llms.txt`, then the component's page in `node_modules/@ui-sdk/react/docs/components/` (such as `field.md`). Those docs match the installed version. Import each component from its own entry, like `@ui-sdk/react/menu`; there is no root import.
 
 ## Layout
 
 - `resources/js/app.tsx` — Inertia client entry point.
 - `resources/js/pages/` — Page components matching `inertia::render("Posts/Index", ...)` → `resources/js/pages/Posts/Index.tsx`.
 - `resources/js/pages/Error.tsx` — Custom Inertia error page.
-- `resources/js/layouts/AppLayout.tsx` — Flux sidebar layout for signed-in pages; `AuthLayout.tsx` wraps the login, registration, and password reset pages.
+- `resources/js/layouts/AppLayout.tsx` — Sidebar layout (UI SDK `Menu`, `Drawer`, `Toggle`) for signed-in pages; `AuthLayout.tsx` wraps the login, registration, and password reset pages.
+- `resources/js/components/ui/` — The kit's components, with the same names and props as Flux for React's (`Brand`, `Button`, `Callout`, `Card`, `Checkbox`, `Dropdown`, `Header`, `Heading`, `Input`, `Link`, `Main`, `Profile`, `Separator`, `Sidebar`, `Spacer`, `Text`), built on UI SDK parts and styled by UI SDK's `web.css` theme. Heroicons come from `@/components/ui/icons`.
+- `resources/css/app.css` — Tailwind, UI SDK's `web.css`, and the theme: change the `--ui-*` variables (radius, font size, colours) there to restyle everything.
 - `resources/js/types/inertia.d.ts` — Types for the shared props (`name`, `auth.user`, `status`).
 - `resources/views/app.html` — Root HTML template.
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
@@ -35,7 +37,7 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 
 - Type every page component's props explicitly to match the Rust `props! { ... }` payload.
 - Always use Inertia's `<Link>` component (not `<a>` tags) for internal links so navigation stays client-side.
-- Use Flux components (`Button`, `Input`, `Checkbox`, `Card`, `Heading`, `Text`, `Link`, `Callout`, and so on) before writing custom markup. `FluxProvider` in `app.tsx` connects them to Inertia: an in-app `href` navigates with Inertia's `Link` (`method="post"` sends a POST), fields show validation errors matched by `name`, and submit buttons show a loading state while their `<Form>` processes.
+- Use the components in `@/components/ui` before writing custom markup; they take Flux's props (`variant`, `size`, `href`, `label`, `viewable`, …). Inside an Inertia `<Form>`, an `Input` shows the server's error for its `name` and a `type="submit"` `Button` is disabled while the form processes. An in-app `href` navigates with Inertia's `Link`; `Dropdown.Item method="post"` sends a POST. When a page needs a component the kit doesn't have yet, use the UI SDK part directly (web.css already styles it), or add a wrapper to `components/ui/` when several pages share it. Style with the `--ui-*` tokens (`bg-(--ui-muted)`, `text-(--ui-muted-foreground)`) so light and dark mode follow the theme.
 - Prefer Inertia's `<Form>` component from `@inertiajs/react` for form submissions (it handles CSRF, validation errors, `processing`, and resets cleanly). Use `useForm` only when you need programmatic control, and never submit raw `<form>` elements without Inertia.
 - Always handle the initial `undefined` state with a loading or skeleton state when rendering deferred props.
 - Configure Tailwind CSS v4 theme tokens in `resources/css/app.css` with `@import "tailwindcss";` and `@theme` (do not create a `tailwind.config.js`). Avoid deprecated v3 utilities (`bg-opacity-*` → `bg-blue-500/50`, `flex-shrink-*` → `shrink-*`, `flex-grow-*` → `grow-*`), prefer `gap-*` over margins for spacing between siblings, and match existing `dark:` variants if the app supports dark mode.

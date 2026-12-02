@@ -1,25 +1,45 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Rust + React + UI SDK starter kit
 
-## About Laravel
+Based on Laravel's official [laravel-rust-flux-react](https://github.com/laravel/laravel-rust-flux-react) starter kit, built for Vercel Labs' [UI SDK](https://ui-sdk.dev) instead of Flux. Unofficial: not made or endorsed by Laravel or Vercel. There's also a [shadcn/ui version](https://github.com/cole-robertson/laravel-rust-shadcn).
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+A minimal Laravel for Rust application with registration, login, logout, and password reset, built with Inertia, React, and UI SDK: headless, accessible components styled with UI SDK's default theme (`@ui-sdk/core/web.css`) and Tailwind. Light and dark mode both work. The dashboard has a sidebar that collapses to icons on desktop and slides out as a drawer on phones.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/rust/docs/inertia).
+> **UI SDK is a beta** (0.1.0-beta.23). It's pinned to an exact version here, and its APIs may change.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## What's in this kit
 
-## About This Starter Kit
+The Rust backend is the official kit's, unchanged. The frontend is built on UI SDK:
 
-This starter kit is a minimal Laravel for Rust application with registration, login, logout, and password reset, built with Inertia, React, and [Flux for React](https://fluxui.dev/react/docs/installation). The dashboard uses Flux's sidebar layout with an inset main panel.
+- **Components:** `resources/js/components/ui/` has `Button`, `Input`, `Checkbox`, `Card`, `Heading`, `Text`, `Link`, `Callout`, `Separator`, `Brand`, `Sidebar`, `Header`, `Main`, `Dropdown`, `Profile` and `Spacer`, each built on a UI SDK part. They're your source to edit. Icons are Heroicons.
+- **Theme:** a handful of `--ui-*` CSS variables in `resources/css/app.css` (radius, font size, colours). Tailwind classes read the same tokens (`bg-(--ui-muted)`).
+- **Forms:** `Input` wraps UI SDK's `Field`, `Input` and `PasswordInput` and shows the Inertia `<Form>`'s server error for its `name`, with `aria-invalid` set. A `type="submit"` `Button` is disabled while its form processes.
+- **Shell:** on phones the sidebar is UI SDK's `Drawer`, and the user menu is UI SDK's `Menu`.
+- **Bundle size** (gzipped, first load): login 138 KB of JS, the dashboard 193 KB. CSS is 18 KB, most of it `web.css`, which styles all of UI SDK's components.
+
+**Verified** with Rust 1.99.1 and Postgres 18:
+- `cargo test`, `cargo fmt --check` and `cargo clippy -D warnings` pass.
+- `tsc`, `vp check` and `vp build` pass.
+- A Playwright run passes in light and dark mode: register, log out, log in with a wrong then right password, reset a password, the phone drawer and user menu, and axe (WCAG 2.1 AA), which reports no violations on login, the dashboard or the open user menu. The Playwright specs aren't included in this repo.
+
+## Agent skills
+
+The kit is set up for coding agents. `AGENTS.md` (and `CLAUDE.md`, which includes it) points them at these skills:
+
+- **Laravel for Rust**, shipped in `.agents/skills/` from [the official kit](https://github.com/laravel/laravel-rust-flux-react/tree/main/.agents/skills):
+  - [`writing-laravel-rust-apps`](.agents/skills/writing-laravel-rust-apps/SKILL.md): finds the installed framework's Markdown docs, handlers, models, validation and queues.
+  - [`testing-laravel-rust-apps`](.agents/skills/testing-laravel-rust-apps/SKILL.md): feature tests, fakes and direct tests.
+  - [`inertia-frontend`](.agents/skills/inertia-frontend/SKILL.md): Inertia v3, React and TypeScript pages. Adapted here for UI SDK and `components/ui`.
+- **UI SDK**: the official [`ui-sdk` skill](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk). UI SDK also ships its docs as Markdown inside the package (`node_modules/@ui-sdk/react/docs/llms.txt`), matched to the installed version, and its [agent bridge](https://ui-sdk.dev) lets an agent read and operate the page's components.
+
+  ```shell
+  npx skills@latest add vercel-labs/ui --skill ui-sdk
+  ```
+
+- **React**: Vercel's [`react-best-practices`](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) skill, for performance patterns in React components.
+
+  ```shell
+  npx skills@latest add vercel-labs/agent-skills --skill vercel-react-best-practices
+  ```
 
 ## Getting Started
 
@@ -49,18 +69,10 @@ laravel dev
 
 The application uses PostgreSQL by default. Before migrating, point `DATABASE_URL` in your `.env` file at an existing database.
 
-## Learning Laravel
+## Learning Laravel for Rust
 
 Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
 ## License
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT. See `LICENSE.md`; the original copyright is Laravel Holdings Inc. UI SDK is Apache-2.0 and Heroicons are MIT.
