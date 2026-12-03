@@ -1,5 +1,8 @@
 # Laravel Rust + React + UI SDK starter kit
 
+> [!IMPORTANT]
+> **Archived.** shadcn/ui now supports UI SDK as a base (`npx shadcn@latest init --base ui-sdk`), so this kit has merged into [laravel-rust-shadcn](https://github.com/cole-robertson/laravel-rust-shadcn): shadcn/ui components on UI SDK primitives, with the Laravel, shadcn, UI SDK and React agent skills. Use that kit instead.
+
 Based on Laravel's official [laravel-rust-flux-react](https://github.com/laravel/laravel-rust-flux-react) starter kit, built for Vercel Labs' [UI SDK](https://ui-sdk.dev) instead of Flux. Unofficial: not made or endorsed by Laravel or Vercel. There's also a [shadcn/ui version](https://github.com/cole-robertson/laravel-rust-shadcn).
 
 A minimal Laravel for Rust application with registration, login, logout, and password reset, built with Inertia, React, and UI SDK: headless, accessible components styled with UI SDK's default theme (`@ui-sdk/core/web.css`) and Tailwind. Light and dark mode both work. The dashboard has a sidebar that collapses to icons on desktop and slides out as a drawer on phones.
